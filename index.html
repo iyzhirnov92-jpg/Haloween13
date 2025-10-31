@@ -1,0 +1,38 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"/>
+  <title>WebAR Face — Stable 1.2.0</title>
+  <style>
+    html,body{margin:0;height:100%;background:#000;overflow:hidden}
+    .hint{position:fixed;left:0;right:0;bottom:10px;color:#fff;
+          font:14px/1.35 system-ui,-apple-system,Segoe UI,Roboto,Arial;text-align:center;opacity:.9;z-index:10}
+  </style>
+  <!-- A-Frame 1.2.0 (самая стабильная с MindAR) -->
+  <script src="https://cdn.jsdelivr.net/npm/aframe@1.2.0/dist/aframe.min.js"></script>
+  <!-- MindAR 1.1.0 -->
+  <script src="https://cdn.jsdelivr.net/npm/mind-ar@1.1.0/dist/mindar-face.prod.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mind-ar@1.1.0/dist/mindar-face-aframe.prod.js"></script>
+</head>
+<body>
+  <div class="hint">Разреши камеру. Зелёный квадратик должен «липнуть» к носу на фоне видео.</div>
+
+  <a-scene
+    mindar-face="autoStart: true; uiLoading: true; uiScanning: false; uiError: true;"
+    embedded
+    color-space="sRGB"
+    renderer="colorManagement: true; physicallyCorrectLights: true; alpha: false"
+    xr-mode-ui="enabled: false" vr-mode-ui="enabled: false">
+
+    <!-- ОБЯЗАТЕЛЬНО эта связка -->
+    <a-camera active="false" position="0 0 0"></a-camera>
+    <a-entity mindar-face-camera></a-entity>
+
+    <a-entity mindar-face-target="anchorIndex: 0">
+      <a-plane color="#00ff88" position="0 0.1 0.02"
+               width="0.15" height="0.15" opacity="0.85"></a-plane>
+    </a-entity>
+  </a-scene>
+</body>
+</html>
